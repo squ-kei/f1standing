@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2025 F1 Standings</title>
+<style>
+:root {--f1-red:#e10600;--bg-light:#f9f9f9;--text-dark:#222;}
+body {font-family:'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg-light);color:var(--text-dark);margin:0;padding:10px;}
+h2{text-align:center;color:var(--f1-red);margin:20px 0 12px;}
+.table-container{width:100%;overflow-x:auto;margin-bottom:24px;}
+table{width:100%;min-width:340px;border-collapse:collapse;background:white;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.1);font-size:14px;}
+th,td{padding:10px 12px;border-bottom:1px solid #ddd;text-align:left;white-space:nowrap;}
+th{background:var(--f1-red);color:white;position:sticky;top:0;z-index:2;}
+tr:nth-child(even){background:#f7f7f7;}
+tr:hover{background:#ffeaea;}
+td.points{text-align:right;font-weight:bold;}
+footer{text-align:center;font-size:12px;color:#555;margin-top:15px;}
+@media(max-width:600px){h2{font-size:1.2em;}th,td{padding:8px 6px;font-size:13px;}table{box-shadow:none;}}
+</style>
+</head>
+<body>
+
+<h2>🏎️ 2025 F1 Driver Standings (WDC)</h2>
+<div class="table-container"><table id="wdc"></table></div>
+
+<h2>🏁 2025 F1 Constructor Standings (WCC)</h2>
+<div class="table-container"><table id="wcc"></table></div>
+
+<footer>Data source: Wikipedia</footer>
+
+<script>
+fetch('data/standings.json')
+.then(res=>res.json())
+.then(data=>{
+  const driverTable=document.getElementById('wdc');
+  driverTable.innerHTML=`<tr><th>Pos</th><th>Driver</th><th>Team</th><th class="points">Pts</th></tr>${data.driverStandings.map(item=>`<tr><td>${item.position}</td><td>${item.driver}</td><td>${item.team}</td><td class="points">${item.points}</td></tr>`).join('')}`;
+  const constructorTable=document.getElementById('wcc');
+  constructorTable.innerHTML=`<tr><th>Pos</th><th>Constructor</th><th class="points">Pts</th></tr>${data.constructorStandings.map(item=>`<tr><td>${item.position}</td><td>${item.constructor}</td><td class="points">${item.points}</td></tr>`).join('')}`;
+})
+.catch(err=>console.error('Error loading standings:',err));
+</script>
+
+</body>
+</html>
